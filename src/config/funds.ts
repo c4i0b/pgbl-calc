@@ -4,7 +4,8 @@ import type { CustomFundInput, FundConfig } from '../engine/types';
  * Curated retail PGBL funds. Fees and links are reviewed against ANBIMA and the
  * product regulations. Values live here so annual or ad hoc fee updates never
  * touch engine or UI code. Administration fees are all-in, including custody
- * when the regulation charges it separately (Bradesco: 0.50% + 0.03% + 0.05%).
+ * when the regulation charges it separately. Funds are ordered from most to
+ * least attractive for the passive Selic/DI comparison.
  */
 export const CURATED_FUNDS: readonly FundConfig[] = [
   {
@@ -20,6 +21,18 @@ export const CURATED_FUNDS: readonly FundConfig[] = [
     feesLabel: 'Ver taxas na ANBIMA',
   },
   {
+    id: 'mio',
+    name: 'MIO Vinci DI',
+    manager: 'Vinci Asset Allocation',
+    adminFeePct: 0.25,
+    performanceFeePct: 0,
+    benchmark: 'CDI',
+    grossYieldPct: 100,
+    loadPct: 0,
+    feesUrl: 'https://data.anbima.com.br/fundos/transparencia-de-taxas-de-fundos/48701752000106',
+    feesLabel: 'Ver taxas na ANBIMA',
+  },
+  {
     id: 'trend',
     name: 'Trend Pós-Fixado XP Seg Prev',
     manager: 'XP Asset',
@@ -32,27 +45,27 @@ export const CURATED_FUNDS: readonly FundConfig[] = [
     feesLabel: 'Ver taxas na ANBIMA',
   },
   {
-    id: 'brasilprev',
-    name: 'Brasilprev RT Clássico IV',
-    manager: 'Brasilprev · BB Asset',
-    adminFeePct: 0.5,
+    id: 'itau',
+    name: 'Itaú Index Simples Selic Prev',
+    manager: 'Itaú Asset',
+    adminFeePct: 0.3,
     performanceFeePct: 0,
     benchmark: 'CDI',
     grossYieldPct: 100,
     loadPct: 0,
-    feesUrl: 'https://data.anbima.com.br/fundos/transparencia-de-taxas-de-fundos/30641464000148',
+    feesUrl: 'https://data.anbima.com.br/fundos/transparencia-de-taxas-de-fundos/39401308000184',
     feesLabel: 'Ver taxas na ANBIMA',
   },
   {
-    id: 'bradesco',
-    name: 'Bradesco RF-A PGBL/VGBL',
-    manager: 'Bradesco Asset',
-    adminFeePct: 0.58,
+    id: 'brasilprev-viii',
+    name: 'Brasilprev RT Clássico VIII',
+    manager: 'Brasilprev · BB Asset',
+    adminFeePct: 0.3,
     performanceFeePct: 0,
     benchmark: 'CDI',
     grossYieldPct: 100,
     loadPct: 0,
-    feesUrl: 'https://data.anbima.com.br/fundos/transparencia-de-taxas-de-fundos/14159055000153',
+    feesUrl: 'https://data.anbima.com.br/fundos/transparencia-de-taxas-de-fundos/46729685000102',
     feesLabel: 'Ver taxas na ANBIMA',
   },
 ];

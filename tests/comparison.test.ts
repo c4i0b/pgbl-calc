@@ -27,9 +27,10 @@ describe('compareAll', () => {
     expect(result.alternatives).toHaveLength(1);
     expect(result.rows.map((row) => row.id)).toEqual([
       'btg',
+      'mio',
       'trend',
-      'brasilprev',
-      'bradesco',
+      'itau',
+      'brasilprev-viii',
       'cdb-100-cdi',
     ]);
   });
@@ -56,9 +57,11 @@ describe('compareAll', () => {
     const result = compareAll(defaultInput, comparisonOptions);
     const funds = new Map(result.funds.map((fund) => [fund.id, fund.rates.adminFeePct]));
     expect(funds.get('btg')).toBe(0);
+    expect(funds.get('mio')).toBe(0.25);
     expect(funds.get('trend')).toBe(0.28);
-    expect(funds.get('brasilprev')).toBe(0.5);
-    expect(funds.get('bradesco')).toBe(0.58);
+    expect(funds.get('itau')).toBe(0.3);
+    expect(funds.get('brasilprev-viii')).toBe(0.3);
+    expect(result.funds).toHaveLength(5);
   });
 
   it('includes a custom fund in the comparison', () => {

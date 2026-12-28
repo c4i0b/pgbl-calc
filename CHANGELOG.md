@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and versions follow Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+
+- Curated Selic/DI fund list now ordered by attractiveness: BTG, MIO Vinci DI, Trend, Itaú Index Simples Selic and Brasilprev RT Clássico VIII.
+- Replaced Brasilprev RT Clássico IV with Clássico VIII and removed Bradesco RF-A from the curated list.
+
 ## [0.3.0] - 2026-12-28
 
 ### Added

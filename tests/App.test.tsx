@@ -256,7 +256,7 @@ describe('PGBL Calc app', () => {
     await user.click(screen.getByRole('button', { name: 'Trocar fundo' }));
     const panel = document.querySelector('.fund-picker-panel') as HTMLElement;
     const links = within(panel).getAllByRole('link', { name: /Ver taxas na ANBIMA/ });
-    expect(links).toHaveLength(4);
+    expect(links).toHaveLength(5);
     expect(links[0]).toHaveAttribute('href', expect.stringContaining('data.anbima.com.br'));
   });
 });
