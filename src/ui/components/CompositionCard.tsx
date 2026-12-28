@@ -66,15 +66,15 @@ export function CompositionCard({ comparison, reinvestir, ipcaAdjust, deflate }:
           {gapCdb >= 0 ? (
             <>
               Com {selected.name} ({pct(selected.rates.adminFeePct, 2)} a.a.), o total do PGBL
-              {reinvestir ? ' com a restituição reinvestida em CDB 100% CDI' : ''} supera o CDB em{' '}
-              <b>{compact(gapCdb)}</b> em {PGBL_HORIZON_LABEL}
+              {reinvestir ? ' com restituição reinvestida' : ''} supera o CDB em <b>{compact(gapCdb)}</b> em{' '}
+              {PGBL_HORIZON_LABEL}
               {realSuffix}.
             </>
           ) : (
             <>
               Com {selected.name} ({pct(selected.rates.adminFeePct, 2)} a.a.), o total do PGBL
-              {reinvestir ? ' com a restituição reinvestida em CDB 100% CDI' : ''} fica{' '}
-              <b>{compact(Math.abs(gapCdb))}</b> abaixo do CDB em {PGBL_HORIZON_LABEL}
+              {reinvestir ? ' com restituição reinvestida' : ''} fica <b>{compact(Math.abs(gapCdb))}</b>{' '}
+              abaixo do CDB em {PGBL_HORIZON_LABEL}
               {realSuffix}.
             </>
           )}

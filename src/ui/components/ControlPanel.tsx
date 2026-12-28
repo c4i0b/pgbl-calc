@@ -36,10 +36,10 @@ function selicModeLabel(selicPct: number): string {
 
 function costaTooltip(benefit: TaxBenefit): string {
   if (benefit.contribution <= 0) return 'Sem aporte, sem custo líquido';
-  return `Custo líquido = aporte − economia de IR; equivale a ${pct(
+  return `Custo líquido = aporte menos economia de IR (retorno fiscal de ${pct(
     benefit.effectiveRateOnContribution * 100,
     1,
-  )} de retorno fiscal sobre o aporte`;
+  )} sobre o aporte)`;
 }
 
 export function ControlPanel({

@@ -117,7 +117,7 @@ function NetResultChartBody({
   const tooltipStyle = activeView
     ? ({ '--tip-x': `${((guideX / CHART.width) * 100).toFixed(2)}%` } as CSSProperties)
     : undefined;
-  const chartNote = `${ipcaAdjust ? `R$ de hoje (IPCA ${num(ipcaPct, 0)}%) · ` : ''}Ganho líquido após IR sobre o aporte de ${brl(contribution)} · ${PGBL_HORIZON_LABEL}${reinvestir ? ' · restituição creditada no ano seguinte e reinvestida em CDB 100% CDI' : ''}`;
+  const chartNote = `${ipcaAdjust ? `R$ de hoje (IPCA ${num(ipcaPct, 0)}%) · ` : ''}Ganho líquido após IR sobre o aporte de ${brl(contribution)} · ${PGBL_HORIZON_LABEL}${reinvestir ? ' · restituição reinvestida em CDB 100% CDI após 1 ano' : ''}`;
   const seriesNames = definitions.map((definition) => definition.label);
   const seriesList =
     seriesNames.length > 1

@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and versions follow Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+
+- Year table notes are shorter, bulleted and ordered like the columns.
+- Chart footer, composition callout and net cost tooltip use more concise copy.
+- Removed em dash placeholders from the benefit card.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added

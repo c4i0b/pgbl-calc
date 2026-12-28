@@ -31,11 +31,34 @@
 .yt-body {
   padding: 8px 10px 10px;
 }
-.yt-note {
+.yt-notes {
   margin: 0 0 8px;
   color: var(--dim);
   font-size: 10px;
   line-height: 1.45;
+}
+.yt-notes ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.yt-notes li {
+  position: relative;
+  padding-left: 9px;
+}
+.yt-notes li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+.yt-prefix {
+  margin: 0 0 3px;
+  color: var(--color-text-soft);
+  font-weight: 600;
 }
 .yt-subtitle {
   margin: 10px 0 4px;
@@ -45,7 +68,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.yt-note + .yt-subtitle {
+.yt-notes + .yt-subtitle {
   margin-top: 0;
 }
 .yt-scroll {

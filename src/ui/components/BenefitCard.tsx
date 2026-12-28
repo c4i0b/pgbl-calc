@@ -63,7 +63,7 @@ export function BenefitCard({ comparison, reinvestir, deflate }: BenefitCardProp
           </div>
           <div className="ledger-row">
             <span>Restituição reinvestida em CDB 100% CDI</span>
-            <b>{reinvestir ? `+ ${compact(deflate(selected.sideNet))}` : '—'}</b>
+            <b>{reinvestir ? `+ ${compact(deflate(selected.sideNet))}` : brl(0)}</b>
           </div>
           <div className="ledger-row">
             <span>Total PGBL + restituição</span>
@@ -71,7 +71,7 @@ export function BenefitCard({ comparison, reinvestir, deflate }: BenefitCardProp
           </div>
           <div className="ledger-row">
             <span>CDB 100% CDI</span>
-            <b>{cdb ? compact(deflate(cdb.totalNet)) : '—'}</b>
+            <b>{cdb ? compact(deflate(cdb.totalNet)) : brl(0)}</b>
           </div>
           <div className={`ledger-row${resultNet < 0 ? ' negative' : ' positive'}`}>
             <span>Ganho líquido sobre o aporte</span>

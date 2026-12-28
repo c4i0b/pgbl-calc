@@ -28,13 +28,18 @@ export function YearTable({
   const rows = buildYearRows(series, contribution);
   const hasTotal = reinvestir && benefitEconomy > 0.005;
   const columns = yearTableColumns(reinvestir, benefitEconomy > 0.005);
-  const prefix = ipcaAdjust ? `R$ de hoje · IPCA ${num(ipcaPct, 0)}% · ` : '';
-  const totalNote = hasTotal
-    ? ' Total com restituição = PGBL líquido + restituição reinvestida em CDB 100% CDI. Vantagem vs. CDB = Total com restituição − CDB 100% CDI.'
-    : ' Vantagem vs. CDB = PGBL líquido − CDB 100% CDI.';
-  const reinvestNote = hasTotal
-    ? ' Restituição creditada no ano seguinte e reinvestida em CDB 100% CDI fora do PGBL.'
-    : '';
+  const notes = [
+    'Saldo em cima e resultado vs. aporte embaixo, como no gráfico.',
+    'PGBL líquido: PGBL bruto menos IR no resgate, imposto sobre o saldo bruto se resgatar no ano.',
+    ...(hasTotal
+      ? [
+          'Total com restituição: PGBL líquido mais a restituição reinvestida em CDB 100% CDI no ano seguinte.',
+        ]
+      : []),
+    hasTotal
+      ? 'CDB tributa só o ganho. Vantagem vs. CDB: Total com restituição menos CDB 100% CDI.'
+      : 'CDB tributa só o ganho. Vantagem vs. CDB: PGBL líquido menos CDB 100% CDI.',
+  ];
 
   const renderTable = (tableColumns: readonly YearTableColumn[], caption: string) => (
     <div className="yt-scroll">
@@ -114,14 +119,14 @@ export function YearTable({
         </span>
       </div>
       <div className="yt-body">
-        <p className="yt-note">
-          {prefix}Valor principal = saldo após IR. Linha inferior = resultado líquido vs. aporte, como no
-          gráfico. PGBL líquido = PGBL bruto − IR no resgate. IR no resgate = imposto que seria devido se o
-          PGBL fosse resgatado no ano, calculado sobre o saldo bruto. No CDB, o IR incide apenas sobre o
-          ganho.
-          {totalNote}
-          {reinvestNote}
-        </p>
+        <div className="yt-notes">
+          {ipcaAdjust && <p className="yt-prefix">R$ de hoje · IPCA {num(ipcaPct, 0)}%</p>}
+          <ul>
+            {notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </div>
         {compact ? (
           <>
             <p className="yt-subtitle">PGBL por ano</p>

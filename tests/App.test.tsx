@@ -274,6 +274,8 @@ describe('PGBL Calc app', () => {
     render(<App />);
     const table = document.querySelector('.year-table') as HTMLElement;
     await user.click(screen.getByRole('switch', { name: 'Reinvestir a restituição' }));
+    expect(document.querySelector('.benefit-card')?.textContent).not.toContain('\u2014');
+    expect(document.querySelector('.year-table')?.textContent).not.toContain('\u2014');
     expect(
       within(table).queryByRole('columnheader', {
         name: 'Total com restituição',
