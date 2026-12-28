@@ -215,6 +215,9 @@ describe('PGBL Calc app', () => {
     expect(within(table).getByRole('columnheader', { name: 'IR no resgate' })).toBeInTheDocument();
     expect(within(table).getByRole('columnheader', { name: 'PGBL líquido' })).toBeInTheDocument();
     expect(within(table).getByRole('columnheader', { name: 'Total com restituição' })).toBeInTheDocument();
+    const notes = table.querySelector('.yt-notes') as HTMLElement;
+    const firstTable = table.querySelector('table') as HTMLElement;
+    expect(firstTable.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const today = within(table).getByRole('rowheader', { name: 'Hoje' }).closest('tr') as HTMLElement;
     expect(
       within(today)

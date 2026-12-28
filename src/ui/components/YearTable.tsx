@@ -119,14 +119,6 @@ export function YearTable({
         </span>
       </div>
       <div className="yt-body">
-        <div className="yt-notes">
-          {ipcaAdjust && <p className="yt-prefix">R$ de hoje · IPCA {num(ipcaPct, 0)}%</p>}
-          <ul>
-            {notes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </div>
         {compact ? (
           <>
             <p className="yt-subtitle">PGBL por ano</p>
@@ -137,6 +129,14 @@ export function YearTable({
         ) : (
           renderTable(columns, 'Saldos após IR e comparação com CDB por ano')
         )}
+        <div className="yt-notes">
+          {ipcaAdjust && <p className="yt-prefix">R$ de hoje · IPCA {num(ipcaPct, 0)}%</p>}
+          <ul>
+            {notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

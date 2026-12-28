@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows Keep
 - Year table notes are shorter, bulleted and ordered like the columns.
 - Chart footer, composition callout and net cost tooltip use more concise copy.
 - Removed em dash placeholders from the benefit card.
+- Year table notes moved below the table.
 
 ## [0.6.0] - 2026-12-28
 

@@ -7,6 +7,7 @@ The year table note had grown into a long paragraph mixing reading keys, formula
 ## Decision
 
 - Replace the year table paragraph with four short bullet notes ordered like the table: reading key, PGBL reconciliation, Total com restituição and comparison with CDB.
+- Place the table notes below the table and tables so the data reads first.
 - Keep formulas in words (`menos`, `mais`) instead of dash operators in prose.
 - Shorten the chart footer to `restituição reinvestida em CDB 100% CDI após 1 ano`.
 - Shorten the composition callout to `com restituição reinvestida`.
