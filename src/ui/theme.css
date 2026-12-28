@@ -33,6 +33,10 @@
   --surface-row-hover: rgba(255, 255, 255, 0.045);
   --surface-row-selected: rgba(200, 245, 96, 0.08);
 
+  /* Warning surfaces: negative comparison callouts. */
+  --surface-warning: rgba(255, 196, 141, 0.08);
+  --border-warning: rgba(255, 196, 141, 0.3);
+
   /* Year table surfaces: row header, PGBL group and comparison base. */
   --table-year-bg: var(--color-panel);
   --table-pgbl-bg: var(--color-card);

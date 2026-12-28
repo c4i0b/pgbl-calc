@@ -15,6 +15,12 @@
   background: radial-gradient(circle, rgba(200, 245, 96, 0.1), transparent 65%);
   pointer-events: none;
 }
+.hero.warn {
+  border-color: var(--border-warning);
+}
+.hero.warn::after {
+  background: radial-gradient(circle, var(--surface-warning), transparent 65%);
+}
 .hero-head {
   display: flex;
   justify-content: space-between;
@@ -62,6 +68,23 @@
   line-height: 1.45;
   position: relative;
   z-index: 1;
+}
+.hero-compare-note {
+  margin: -4px 0 13px;
+  padding: 10px 13px;
+  border: 1px solid var(--border-warning);
+  border-left: 3px solid var(--color-negative);
+  border-radius: 12px;
+  background: var(--surface-warning);
+  color: var(--color-text-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+  position: relative;
+  z-index: 1;
+}
+.hero-compare-note strong {
+  color: var(--color-negative);
+  font-weight: 700;
 }
 .hero-sub {
   display: flex;

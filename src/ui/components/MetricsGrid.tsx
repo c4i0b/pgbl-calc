@@ -14,7 +14,8 @@ export function MetricsGrid({ comparison, ipcaAdjust, reinvestir, deflate }: Met
   const selected = comparison.selected;
   const benefit = comparison.benefit;
   const breakEven = selected.breakEvenVs[REINVEST_DESTINATION_ID];
-  const breakBeyondHorizon = breakEven === null || breakEven === undefined || breakEven > PGBL_HOLD_YEARS;
+  const noBreak = breakEven === null || breakEven === undefined;
+  const breakBeyondHorizon = !noBreak && breakEven > PGBL_HOLD_YEARS;
   const breakAtHorizon = breakEven === PGBL_HOLD_YEARS;
 
   return (
@@ -24,7 +25,7 @@ export function MetricsGrid({ comparison, ipcaAdjust, reinvestir, deflate }: Met
         <strong className={benefit.economy > 0.005 ? 'positive' : ''}>{brl(benefit.economy)}</strong>
         <span className="m-sub">
           {benefit.isExempt
-            ? 'renda isenta de IR · sem economia no ano'
+            ? 'sem IR a deduzir neste ano'
             : benefit.contribution <= 0.005
               ? 'sem aporte no ano'
               : benefit.economy > 0.005
@@ -44,19 +45,21 @@ export function MetricsGrid({ comparison, ipcaAdjust, reinvestir, deflate }: Met
       </div>
       <div className="card metric">
         <span className="m-label">Ponto de equilíbrio vs. CDB</span>
-        <strong>
-          {breakBeyondHorizon
+        <strong className={noBreak || breakBeyondHorizon ? 'negative' : ''}>
+          {noBreak
             ? 'Acima do horizonte'
             : breakAtHorizon
               ? PGBL_HORIZON_LABEL
               : `${breakEven} ${breakEven === 1 ? 'ano' : 'anos'}`}
         </strong>
         <span className="m-sub">
-          {breakBeyondHorizon
-            ? `não supera o CDB em ${PGBL_HORIZON_LABEL}`
-            : reinvestir
-              ? 'PGBL reinvestindo restituição vs. CDB'
-              : 'PGBL líquido vs. CDB'}
+          {noBreak
+            ? 'não supera o CDB em até 30 anos'
+            : breakBeyondHorizon
+              ? `acima do horizonte de ${PGBL_HORIZON_LABEL}`
+              : reinvestir
+                ? 'PGBL reinvestindo restituição vs. CDB'
+                : 'PGBL líquido vs. CDB'}
         </span>
       </div>
     </div>

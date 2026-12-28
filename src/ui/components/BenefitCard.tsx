@@ -36,7 +36,13 @@ export function BenefitCard({ comparison, reinvestir, deflate }: BenefitCardProp
           <div className="ledger-row positive">
             <span>
               Economia de IR (benefício fiscal)
-              <small>aumenta a restituição ou reduz o imposto a pagar</small>
+              <small>
+                {benefit.contribution <= 0.005
+                  ? 'sem aporte no ano'
+                  : benefit.economy > 0.005
+                    ? 'aumenta a restituição ou reduz o imposto a pagar'
+                    : 'sem IR a deduzir neste ano'}
+              </small>
             </span>
             <b>{benefit.economy > 0.005 ? `− ${brl(benefit.economy)}` : brl(0)}</b>
           </div>

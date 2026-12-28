@@ -2,6 +2,7 @@ import { REINVEST_DESTINATION_ID } from '../../config/alternatives';
 import { PGBL_HORIZON_LABEL } from '../../config/tax-2026';
 import type { ComparisonResult } from '../../engine/types';
 import { compact, pct } from '../format/format';
+import { cdbStatus } from '../comparison-status';
 
 interface CompositionCardProps {
   comparison: ComparisonResult;
@@ -19,10 +20,11 @@ export function CompositionCard({ comparison, reinvestir, ipcaAdjust, deflate }:
   const width = (value: number) => `${((Math.max(0, value) / total) * 100).toFixed(1)}%`;
 
   const gapCdb = deflate(selected.advantageVs[REINVEST_DESTINATION_ID] ?? 0);
+  const cdb = cdbStatus(gapCdb, contribution);
+  const cdbAhead = cdb !== 'pgbl';
   const realSuffix = ipcaAdjust ? ' em R$ de hoje' : '';
   const bestFundDiff =
     comparison.bestFund.id !== selected.id ? deflate(comparison.bestFund.totalNet - selected.totalNet) : 0;
-  const cdbLeads = comparison.bestOverall.kind === 'alternative' && gapCdb < 0;
 
   return (
     <div className="card side-card compose-card">
@@ -58,28 +60,28 @@ export function CompositionCard({ comparison, reinvestir, ipcaAdjust, deflate }:
             </li>
           </ul>
         </div>
-        <div className={`callout${gapCdb < 0 ? ' neg' : ''}`}>
-          {comparison.benefit.isExempt && 'Renda isenta de IR: não há economia tributária no ano. '}
-          {!comparison.benefit.isExempt &&
-            comparison.benefit.economy < 0.005 &&
-            'Aporte sem economia de IR no ano. '}
-          {gapCdb >= 0 ? (
+        <div className={`callout${cdbAhead ? ' neg' : ''}`}>
+          {!cdbAhead ? (
             <>
               Com {selected.name} ({pct(selected.rates.adminFeePct, 2)} a.a.), o total do PGBL
               {reinvestir ? ' com restituição reinvestida' : ''} supera o CDB em <b>{compact(gapCdb)}</b> em{' '}
               {PGBL_HORIZON_LABEL}
               {realSuffix}.
             </>
+          ) : cdb === 'tie' ? (
+            <>
+              O PGBL não compensa com {selected.name} ({pct(selected.rates.adminFeePct, 2)} a.a.): empata com
+              o CDB 100% CDI, que é mais simples.
+            </>
           ) : (
             <>
-              Com {selected.name} ({pct(selected.rates.adminFeePct, 2)} a.a.), o total do PGBL
-              {reinvestir ? ' com restituição reinvestida' : ''} fica <b>{compact(Math.abs(gapCdb))}</b>{' '}
-              abaixo do CDB em {PGBL_HORIZON_LABEL}
+              O PGBL não compensa com {selected.name} ({pct(selected.rates.adminFeePct, 2)} a.a.): o resgate
+              tributa o saldo total e o CDB tributa só o ganho, deixando o PGBL{' '}
+              <b>{compact(Math.abs(gapCdb))}</b> abaixo do CDB em {PGBL_HORIZON_LABEL}
               {realSuffix}.
             </>
           )}
-          {cdbLeads && ' Neste cenário, o CDB apresenta o maior valor líquido.'}
-          {!cdbLeads && bestFundDiff > 100 && (
+          {bestFundDiff > 100 && (
             <>
               {' '}
               O fundo {comparison.bestFund.name} adiciona <b>{compact(bestFundDiff)}</b>.

@@ -27,5 +27,6 @@ Trust labels: `live` is maintained truth, `reference` is stable background, `pro
 | docs/decisions/0015-year-table-surface-pattern.md            | historical |     80 | You question year table column backgrounds or dividers      |
 | docs/decisions/0016-year-table-result-line.md                | historical |     80 | You question year table result lines or column order        |
 | docs/decisions/0017-concise-ui-copy.md                       | historical |     70 | You question table notes, copy length or dash usage         |
+| docs/decisions/0018-low-income-cdb-warning.md                | historical |     80 | You question low-income or CDB warning treatments           |
 
 Generated artifacts are exempt from budgets. There are none at this time.

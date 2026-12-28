@@ -77,8 +77,8 @@
   font-weight: 600;
 }
 .callout.neg {
-  background: rgba(255, 196, 141, 0.06);
-  border-color: rgba(255, 196, 141, 0.18);
+  background: var(--surface-warning);
+  border-color: var(--border-warning);
 }
 .callout.neg b {
   color: var(--color-negative);

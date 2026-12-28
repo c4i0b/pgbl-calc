@@ -7,6 +7,7 @@ import { makeCustomFund } from '../src/engine/custom-fund';
 import { calculateTaxBenefit } from '../src/engine/irpf';
 import { deflate } from '../src/engine/inflation';
 import type { AlternativeConfig } from '../src/engine/types';
+import { cdbStatus } from '../src/ui/comparison-status';
 import { comparisonOptions, customFundFixture, defaultInput, makeInput } from './fixtures';
 
 describe('compareAll', () => {
@@ -33,6 +34,17 @@ describe('compareAll', () => {
       'brasilprev-viii',
       'cdb-100-cdi',
     ]);
+  });
+
+  it('keeps zero-benefit low-income scenarios behind CDB', () => {
+    const result = compareAll(makeInput({ rendaAnual: 36000 }), comparisonOptions);
+    expect(result.benefit.economy).toBe(0);
+    expect(result.selected.advantageVs[REINVEST_DESTINATION_ID]).toBeLessThan(-90);
+    expect(result.selected.breakEvenVs[REINVEST_DESTINATION_ID]).toBe(12);
+    const transition = compareAll(makeInput({ rendaAnual: 54000 }), comparisonOptions);
+    expect(transition.benefit.economy).toBeGreaterThan(180);
+    expect(transition.selected.advantageVs[REINVEST_DESTINATION_ID]).toBeGreaterThan(250);
+    expect(transition.selected.breakEvenVs[REINVEST_DESTINATION_ID]).toBe(10);
   });
 
   it('orders rows by net value and tracks the best overall alternative', () => {
@@ -113,6 +125,17 @@ describe('compareAll', () => {
     expect(fund.performanceFeePct).toBe(0);
     expect(fund.grossYieldPct).toBe(100);
     expect(fund.loadPct).toBe(20);
+  });
+});
+
+describe('CDB comparison status', () => {
+  it('treats a tie and sub-cent advantage as not compensating', () => {
+    expect(cdbStatus(-0.01, 14400)).toBe('cdb');
+    expect(cdbStatus(0, 14400)).toBe('tie');
+    expect(cdbStatus(0.004, 14400)).toBe('tie');
+    expect(cdbStatus(-0.004, 14400)).toBe('tie');
+    expect(cdbStatus(0.01, 14400)).toBe('pgbl');
+    expect(cdbStatus(0, 0)).toBe('pgbl');
   });
 });
 

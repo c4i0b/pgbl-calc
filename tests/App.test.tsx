@@ -63,6 +63,7 @@ describe('PGBL Calc app', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText('Linha em R$ 0 = aporte recuperado')).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Resultado líquido de IR frente ao aporte/ })).toBeInTheDocument();
+    expect(document.querySelector('.hero-compare-note')).not.toBeInTheDocument();
     expect(document.querySelector('.hero-focus')).not.toBeInTheDocument();
     expect(screen.queryByText(/Fundo:/)).not.toBeInTheDocument();
   });
@@ -119,8 +120,24 @@ describe('PGBL Calc app', () => {
     render(<App />);
     fireEvent.change(screen.getByLabelText('Renda tributável anual'), { target: { value: '36000' } });
     expect(screen.queryByText(/\/mês/)).not.toBeInTheDocument();
-    expect(screen.getByText('renda isenta de IR · sem economia no ano')).toBeInTheDocument();
+    expect(screen.getAllByText('sem IR a deduzir neste ano').length).toBeGreaterThan(0);
     expect(screen.getByText(/Aporte de R\$ 4\.320 · sem economia de IR no ano/)).toBeInTheDocument();
+    expect(document.querySelector('.hero-compare-note')?.textContent).toMatch(
+      /O PGBL não compensa neste cenário: não há IR a deduzir e o CDB 100% CDI supera o PGBL em R\$ 92,7 no resgate em 10\+ anos/,
+    );
+    const metrics = document.querySelectorAll('.metric-grid .metric');
+    expect(metrics[2]?.querySelector('strong')).toHaveTextContent('12 anos');
+    expect(metrics[2]?.querySelector('strong')).toHaveClass('negative');
+    expect(metrics[2]?.textContent).toContain('acima do horizonte de 10+ anos');
+    expect(document.querySelector('.benefit-card')?.textContent).toContain('sem IR a deduzir neste ano');
+    expect(document.querySelector('.callout')?.textContent).toContain(
+      'O PGBL não compensa com BTG Pactual Tesouro Selic Prev',
+    );
+    expect(document.querySelector('.callout')?.textContent).toContain(
+      'o resgate tributa o saldo total e o CDB tributa só o ganho',
+    );
+    expect(document.querySelector('.callout')?.textContent).not.toContain('IR devido');
+    expect(document.querySelector('.callout')?.textContent).not.toContain('Neste cenário');
   });
 
   it('enables inflation controls only after the toggle is on', async () => {
@@ -277,6 +294,9 @@ describe('PGBL Calc app', () => {
     render(<App />);
     const table = document.querySelector('.year-table') as HTMLElement;
     await user.click(screen.getByRole('switch', { name: 'Reinvestir a restituição' }));
+    expect(document.querySelector('.hero-compare-note')?.textContent).toMatch(
+      /O PGBL não compensa neste cenário: mesmo com economia de IR de R\$ 3\.960/,
+    );
     expect(document.querySelector('.benefit-card')?.textContent).not.toContain('\u2014');
     expect(document.querySelector('.year-table')?.textContent).not.toContain('\u2014');
     expect(

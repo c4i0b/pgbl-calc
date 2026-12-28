@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and versions follow Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- Highlighted hero warning when CDB 100% CDI beats or ties the PGBL in the selected scenario, including the zero-tax-benefit case and tie handling.
+
+### Changed
+
+- Replaced "renda isenta de IR" with "sem IR a deduzir neste ano" in metrics and benefit card.
+- Composition callout explains that PGBL is not worth it when redemption taxes the total balance while CDB taxes only gains.
+- Break-even metric shows the actual year above the horizon and labels the no-break case clearly.
+
 ## [0.6.1] - 2026-12-28
 
 ### Changed
