@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows Keep a Changelog and versions follow Semantic Versioning.
+
+## [0.3.0] - 2026-12-28
+
+### Added
+
+- PGBL calculator with annual taxable income, complete declaration only, regressive regime and a 10+ year horizon (10 years plus one day at the final point).
+- Curated comparison of four PGBL funds against CDB 100% CDI with ANBIMA fee links and a custom fund form.
+- Collapsible fund picker above the chart with selected fund summary, manager, admin and performance fee chips, ANBIMA link and expanded ranked list.
+- Interactive chart on desktop with hover, keyboard navigation, tooltip with net result and net balance per series, and clear positive and negative color semantics.
+- Always-visible year table below the chart with responsive column headers and a 10+ year final row.
+- Optional inflation controls with an expected preset and slider, enabled only while the inflation toggle is on.
+- Concept-driven theme tokens, shared fund option components, pure year-table helpers and reusable test fixtures.
+- Release-driven GitHub Pages deployment and CI change gate.
+
+### Changed
+
+- Tax benefit is credited one year after the contribution and compounds for the remaining nine years plus one day in the 10+ horizon.
+- Inflation and Selic controls follow the same pattern: a quick preset plus a free slider.
+- Hero, benefit table and composition use restituição wording and show that the benefit is reinvested in CDB 100% CDI.
+- Net cost strip shows the annual contribution minus tax benefit instead of a marginal rate or monthly income.
+- Metric row focuses on tax benefit, redemption tax and CDB break-even.
+
+### Fixed
+
+- Mobile chart is static with no tooltip, guide, markers or keyboard focus.
+- Mobile fund picker spacing and expanded option card borders are consistent.
+- Tables fit mobile widths without horizontal scroll.
+- Consistent green and red colors for relevant gains and losses across hero, metrics, chart tooltip, table and benefit table.

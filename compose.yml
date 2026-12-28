@@ -1,0 +1,15 @@
+services:
+  tooling:
+    image: pgbl-calc/tooling:dev
+    build:
+      context: .
+      dockerfile: Containerfile
+    user: '0:0'
+    working_dir: /work
+    volumes:
+      - .:/work:z
+    environment:
+      HOME: /tmp
+      PGBL_CALC_IN_TOOLING: '1'
+    ports:
+      - '127.0.0.1:5173:5173'

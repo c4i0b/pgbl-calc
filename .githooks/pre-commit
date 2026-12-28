@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+
+if [ "${PGBL_CALC_IN_TOOLING:-0}" = "1" ] || [ -f /.dockerenv ] || [ -f /run/.containerenv ]; then
+  exec bash tools/pre-commit "$@"
+fi
+
+exec just hook

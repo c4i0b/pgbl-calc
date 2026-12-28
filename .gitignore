@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+.DS_Store
+
+# Working prototypes and raw research notes are not part of the committed repo.
+research/
+
+# Python bytecode
+__pycache__/
+*.pyc

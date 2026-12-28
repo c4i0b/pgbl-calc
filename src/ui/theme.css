@@ -1,0 +1,103 @@
+:root {
+  /* Palette: change these to re-theme the whole app. */
+  --color-bg: #080c11;
+  --color-bg-accent: rgba(200, 245, 96, 0.08);
+  --color-bg-accent-2: rgba(94, 234, 212, 0.05);
+  --color-panel: #0d131b;
+  --color-card: #111923;
+  --color-card-raised: #16212e;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-text: #e9f0f7;
+  --color-text-soft: #cbd8e6;
+  --color-text-muted: #8e9cae;
+  --color-text-dim: #6f7d8f;
+  --color-accent: #c8f560;
+  --color-accent-ink: #0d1506;
+  --color-accent-soft: rgba(200, 245, 96, 0.12);
+  --color-accent-border: rgba(200, 245, 96, 0.34);
+  --color-positive: var(--color-accent);
+  --color-negative: #ffc48d;
+  --color-alert: #ff8a8a;
+  --color-alternative-1: #7dd3fc;
+  --color-alternative-2: #a78bfa;
+  --color-alternative-3: #fbbf24;
+
+  /* Component surfaces: lift controls off the background. */
+  --surface-aporte-from: rgba(200, 245, 96, 0.16);
+  --surface-aporte-to: rgba(200, 245, 96, 0.07);
+  --surface-tenure: #172331;
+  --surface-chip: #1f2d3d;
+  --surface-link: #233850;
+  --surface-link-hover: rgba(200, 245, 96, 0.12);
+  --surface-row-hover: rgba(255, 255, 255, 0.045);
+  --surface-row-selected: rgba(200, 245, 96, 0.08);
+  --color-radio: #8092a8;
+  --color-radio-background: #1d2b3b;
+
+  /* Chart: axis, guides and tooltip surfaces. */
+  --chart-grid: rgba(255, 255, 255, 0.07);
+  --chart-zero: rgba(255, 255, 255, 0.42);
+  --chart-guide: rgba(255, 255, 255, 0.28);
+  --chart-axis: #7f8ea1;
+  --chart-axis-year: #627083;
+  --chart-tooltip-bg: var(--color-card-raised);
+  --chart-tooltip-border: var(--color-border-strong);
+  --chart-tooltip-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --chart-tooltip-width: 240px;
+
+  --radius-card: 18px;
+  --radius-control: 13px;
+  --radius-pill: 999px;
+  --font:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Aliases kept for component styles. */
+  --bg: var(--color-bg);
+  --panel: var(--color-panel);
+  --card: var(--color-card);
+  --card-2: var(--color-card);
+  --line: var(--color-border);
+  --line-strong: var(--color-border-strong);
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --dim: var(--color-text-dim);
+  --lime: var(--color-accent);
+  --lime-soft: var(--color-accent-soft);
+  --teal: #5eead4;
+  --blue: var(--color-alternative-1);
+  --violet: var(--color-alternative-2);
+  --amber: var(--color-negative);
+  --red: var(--color-alert);
+  --radius: var(--radius-card);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: dark;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1100px 520px at 85% -10%, var(--color-bg-accent), transparent 60%),
+    radial-gradient(900px 500px at 0% 100%, var(--color-bg-accent-2), transparent 55%), var(--color-bg);
+}
+button,
+input,
+select {
+  font-family: inherit;
+}
+a {
+  color: inherit;
+}

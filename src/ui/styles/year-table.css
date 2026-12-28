@@ -1,0 +1,128 @@
+.year-table {
+  margin-top: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+}
+.yt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-soft);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.yt-title {
+  color: var(--color-text-soft);
+}
+.yt-summary-meta {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 500;
+  text-align: right;
+}
+.yt-body {
+  padding: 8px 10px 10px;
+}
+.yt-note {
+  margin: 0 0 8px;
+  color: var(--dim);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.yt-scroll {
+  overflow-x: auto;
+}
+.year-table table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 11px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.year-table th,
+.year-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: right;
+  white-space: nowrap;
+}
+.year-table thead th {
+  color: var(--dim);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  vertical-align: bottom;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.year-table thead th:first-child,
+.year-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 64px;
+  text-align: left;
+  background: var(--color-card);
+}
+.year-table tbody th {
+  color: var(--color-text-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+.year-table tbody tr:last-child th,
+.year-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.year-table tbody td {
+  color: var(--color-text);
+}
+.year-table tbody td.neg {
+  color: var(--color-negative);
+}
+.year-table tbody td.pos {
+  color: var(--color-positive);
+}
+.year-table tbody td.col-advantage {
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .yt-summary-meta {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+  .yt-body {
+    padding: 8px 6px;
+  }
+  .year-table table {
+    font-size: 9px;
+  }
+  .year-table th,
+  .year-table td {
+    padding: 5px 3px;
+  }
+  .year-table thead th {
+    font-size: 7.5px;
+    letter-spacing: 0.03em;
+  }
+  .year-table thead th:first-child,
+  .year-table tbody th {
+    width: 42px;
+  }
+  .year-table tbody th {
+    font-size: 9px;
+  }
+}
