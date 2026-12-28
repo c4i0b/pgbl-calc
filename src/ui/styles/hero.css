@@ -128,19 +128,6 @@
   font-size: 10.5px;
   color: var(--dim);
 }
-.chart-zero-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10.5px;
-  color: var(--dim);
-}
-.chart-zero-note::before {
-  content: '';
-  width: 16px;
-  height: 1px;
-  background: var(--chart-zero);
-}
 .chart-stage {
   position: relative;
 }

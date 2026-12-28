@@ -37,6 +37,17 @@
   font-size: 10px;
   line-height: 1.45;
 }
+.yt-subtitle {
+  margin: 10px 0 4px;
+  color: var(--color-text-soft);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.yt-note + .yt-subtitle {
+  margin-top: 0;
+}
 .yt-scroll {
   overflow-x: auto;
 }
@@ -98,6 +109,14 @@
 .year-table tbody td.col-advantage {
   font-weight: 600;
 }
+.year-table thead th.col-gross,
+.year-table thead th.col-tax,
+.year-table thead th.col-pgbl,
+.year-table tbody td.col-gross,
+.year-table tbody td.col-tax,
+.year-table tbody td.col-pgbl {
+  background: var(--color-card);
+}
 @media (max-width: 640px) {
   .yt-summary-meta {
     flex-basis: 100%;
@@ -109,6 +128,9 @@
   }
   .year-table table {
     font-size: 9px;
+  }
+  .yt-tax-rate {
+    display: block;
   }
   .year-table th,
   .year-table td {

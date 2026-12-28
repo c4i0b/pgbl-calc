@@ -7,10 +7,10 @@ The chart shows the trend and the desktop tooltip exposes individual years, but 
 ## Decision
 
 - Add a year table inside the result card below the chart, always visible with a "Valores por ano" heading.
-- Reuse the same chart series data: values are net result after tax minus the contribution. Negative cells mean the contribution has not been recovered.
-- Columns are Ano, PGBL líquido, PGBL reinvestindo restituição em CDB 100% CDI when reinvesting with a positive benefit, CDB 100% CDI and Vantagem vs. CDB.
+- Reuse the chart series data to show absolute balances after tax. Amended by [0014](0014-absolute-year-table-and-immediate-tax.md): each row reconciles PGBL bruto minus IR into PGBL líquido and total minus CDB into advantage.
+- Columns are Ano, PGBL bruto, IR no resgate with the amount and percentage, PGBL líquido, Total com restituição when reinvesting with a positive benefit, CDB 100% CDI and Vantagem vs. CDB. Amended by [0013](0013-year-table-redemption-tax.md) and [0014](0014-absolute-year-table-and-immediate-tax.md).
 - Keep row building and column selection in pure helpers in `src/ui/year-table.ts`. The presentational component lives in `src/ui/components/YearTable.tsx` and formatting uses the shared currency helpers.
-- On mobile the table scrolls horizontally with a sticky year column.
+- On mobile the single table splits into two stacked four-column tables, one for PGBL and one for the comparison, so neither scrolls horizontally.
 
 ## Rejected alternatives
 

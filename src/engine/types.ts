@@ -136,7 +136,10 @@ export interface ComparisonResult {
 
 export interface SeriesPoint {
   readonly year: number;
+  readonly pgblGross: number;
   readonly pgbl: number;
+  readonly pgblTax: number;
+  readonly pgblTaxRate: number;
   readonly total: number;
   readonly alternatives: Readonly<Record<string, number>>;
 }

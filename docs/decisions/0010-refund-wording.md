@@ -6,7 +6,7 @@ After reviewing the interface, the user preferred the shorter and more familiar 
 
 ## Decision
 
-- Use PGBL reinvestindo restituição em CDB 100% CDI for the chart series, legend, tooltip and year table column.
+- Use PGBL reinvestindo restituição em CDB 100% CDI for the chart series, legend and tooltip. Amended by [0014](0014-absolute-year-table-and-immediate-tax.md): the year table column is labeled Total com restituição, with the full explanation in the table note.
 - Use restituição in hero, benefit table, composition and the reinvestment toggle labels.
 - Keep the year-one credit timing from ADR 0008 and the destination clarity in CDB 100% CDI.
 

@@ -43,6 +43,9 @@ export function HeroCard({
     return {
       year: point.year,
       pgbl: deflateAt(point.pgbl, displayYear) - contribution,
+      pgblGross: deflateAt(point.pgblGross, displayYear),
+      pgblTax: deflateAt(point.pgblTax, displayYear),
+      pgblTaxRate: point.pgblTaxRate,
       total: deflateAt(point.total, displayYear) - contribution,
       cdb: deflateAt(point.alternatives[cdbId] ?? contribution, displayYear) - contribution,
     };

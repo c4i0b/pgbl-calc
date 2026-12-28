@@ -61,7 +61,7 @@ describe('PGBL Calc app', () => {
     expect(
       screen.getByText(/Ganho líquido após IR sobre o aporte de R\$ 14\.400 · 10\+ anos/),
     ).toBeInTheDocument();
-    expect(screen.getByText('Linha em R$ 0 = aporte recuperado')).toBeInTheDocument();
+    expect(screen.queryByText('Linha em R$ 0 = aporte recuperado')).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Resultado líquido de IR frente ao aporte/ })).toBeInTheDocument();
     expect(document.querySelector('.hero-focus')).not.toBeInTheDocument();
     expect(screen.queryByText(/Fundo:/)).not.toBeInTheDocument();
@@ -211,27 +211,34 @@ describe('PGBL Calc app', () => {
     expect(table).toBeInTheDocument();
     expect(within(table).getByText('Valores por ano')).toBeInTheDocument();
     expect(within(table).getAllByRole('row')).toHaveLength(12);
-    expect(
-      within(table).getByRole('columnheader', { name: 'PGBL reinvestindo restituição em CDB 100% CDI' }),
-    ).toBeInTheDocument();
+    expect(within(table).getByRole('columnheader', { name: 'PGBL bruto' })).toBeInTheDocument();
+    expect(within(table).getByRole('columnheader', { name: 'IR no resgate' })).toBeInTheDocument();
+    expect(within(table).getByRole('columnheader', { name: 'PGBL líquido' })).toBeInTheDocument();
+    expect(within(table).getByRole('columnheader', { name: 'Total com restituição' })).toBeInTheDocument();
     const today = within(table).getByRole('rowheader', { name: 'Hoje' }).closest('tr') as HTMLElement;
     expect(
       within(today)
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
-    ).toEqual(['R$ 0', 'R$ 0', 'R$ 0', 'R$ 0']);
+    ).toEqual(['R$ 14.400', 'R$ 5.040 (35%)', 'R$ 9.360', 'R$ 9.360', 'R$ 14.400', '−R$ 5.040']);
     const firstYear = within(table).getByRole('rowheader', { name: '1 ano' }).closest('tr') as HTMLElement;
     expect(
       within(firstYear)
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
-    ).toEqual(['−R$ 4.113', '−R$ 153', '+R$ 1.176', '−R$ 1.329']);
+    ).toEqual(['R$ 15.826', 'R$ 5.539 (35%)', 'R$ 10.287', 'R$ 14.247', 'R$ 15.576', '−R$ 1.329']);
+    const yearFour = within(table).getByRole('rowheader', { name: '4 anos' }).closest('tr') as HTMLElement;
+    expect(
+      within(yearFour)
+        .getAllByRole('cell')
+        .map((cell) => cell.textContent),
+    ).toEqual(['R$ 21.006', 'R$ 6.302 (30%)', 'R$ 14.704', 'R$ 19.766', 'R$ 20.016', '−R$ 250']);
     const lastYear = within(table).getByRole('rowheader', { name: '10+ anos' }).closest('tr') as HTMLElement;
     expect(
       within(lastYear)
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
-    ).toEqual(['+R$ 18.919', '+R$ 27.387', '+R$ 19.228', '+R$ 8.159']);
+    ).toEqual(['R$ 37.021', 'R$ 3.702 (10%)', 'R$ 33.319', 'R$ 41.787', 'R$ 33.628', '+R$ 8.159']);
   });
 
   it('hides the reinvested column in the year table when reinvesting is off', async () => {
@@ -241,11 +248,16 @@ describe('PGBL Calc app', () => {
     await user.click(screen.getByRole('switch', { name: 'Reinvestir a restituição' }));
     expect(
       within(table).queryByRole('columnheader', {
-        name: 'PGBL reinvestindo restituição em CDB 100% CDI',
+        name: 'Total com restituição',
       }),
     ).not.toBeInTheDocument();
     const firstYear = within(table).getByRole('rowheader', { name: '1 ano' }).closest('tr') as HTMLElement;
-    expect(within(firstYear).getAllByRole('cell')).toHaveLength(3);
+    expect(within(firstYear).getAllByRole('cell')).toHaveLength(5);
+    expect(
+      within(firstYear)
+        .getAllByRole('cell')
+        .map((cell) => cell.textContent),
+    ).toEqual(['R$ 15.826', 'R$ 5.539 (35%)', 'R$ 10.287', 'R$ 15.576', '−R$ 5.289']);
   });
 
   it('shows the CDB baseline and the ANBIMA fee links in the expanded picker', async () => {

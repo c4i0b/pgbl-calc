@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and versions follow Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- Year table shows absolute balances with PGBL bruto, IR no resgate with amount and rate, PGBL líquido, Total com restituição, CDB 100% CDI and Vantagem vs. CDB so each row reconciles.
+- Year zero applies the 35% PGBL redemption tax on the contribution, while CDB remains at the contribution because tax applies only to gains.
+
+### Changed
+
+- PGBL and total chart lines now start negative at Hoje due to the immediate redemption tax.
+- PGBL bruto, IR no resgate and PGBL líquido share the darker column background.
+- On mobile the year table splits into "PGBL por ano" and "Comparação por ano" to stay legible without horizontal scroll.
+- Removed the chart footer note "Linha em R$ 0 = aporte recuperado".
+
 ## [0.4.0] - 2026-12-28
 
 ### Changed

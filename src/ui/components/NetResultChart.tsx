@@ -327,7 +327,6 @@ function NetResultChartBody({
       </div>
       <div className="chart-foot">
         <span className="chart-note">{chartNote}</span>
-        <span className="chart-zero-note">Linha em R$ 0 = aporte recuperado</span>
       </div>
       {interactive && (
         <>

@@ -79,7 +79,7 @@ export function investPgblSingle(
   loadPct: number,
   taxRate: number,
 ): PgblInvestment {
-  if (!Number.isFinite(contribution) || contribution <= 0 || !Number.isFinite(years) || years <= 0) {
+  if (!Number.isFinite(contribution) || contribution <= 0 || !Number.isFinite(years) || years < 0) {
     return { gross: 0, tax: 0, net: 0, taxRate: 0 };
   }
   const load = Math.max(0, Math.min(100, loadPct));

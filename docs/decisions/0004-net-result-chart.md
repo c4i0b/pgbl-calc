@@ -1,6 +1,6 @@
 # 0004 Net result chart against contribution
 
-Amended by [0005](0005-interactive-chart.md): the net result versus contribution model stays, and the reinvested total becomes the primary solid series.
+Amended by [0005](0005-interactive-chart.md): the net result versus contribution model stays, and the reinvested total becomes the primary solid series. Amended by [0013](0013-year-table-redemption-tax.md): the zero-line text legend was removed from the chart footer. The zero line still marks the recovered contribution. Amended by [0014](0014-absolute-year-table-and-immediate-tax.md): the PGBL and total chart lines start negative at Hoje because immediate redemption incurs 35% tax on the contribution.
 
 ## Context
 

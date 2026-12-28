@@ -1,7 +1,9 @@
 import { signedBrl, brl, num } from '../format/format';
 import type { ChartPoint } from '../chart';
 import { PGBL_HORIZON_LABEL } from '../../config/tax-2026';
-import { buildYearRows, yearTableColumns } from '../year-table';
+import { MOBILE_VIEWPORT_QUERY } from '../media';
+import { useMediaQuery } from '../useMedia';
+import { buildYearRows, yearTableColumns, type YearTableColumn } from '../year-table';
 
 interface YearTableProps {
   readonly series: readonly ChartPoint[];
@@ -12,6 +14,8 @@ interface YearTableProps {
   readonly ipcaPct: number;
 }
 
+const PGBL_KEYS = new Set(['pgblGross', 'tax', 'pgblNet']);
+
 export function YearTable({
   series,
   reinvestir,
@@ -20,57 +24,96 @@ export function YearTable({
   ipcaAdjust,
   ipcaPct,
 }: YearTableProps) {
-  const rows = buildYearRows(series);
+  const compact = useMediaQuery(MOBILE_VIEWPORT_QUERY);
+  const rows = buildYearRows(series, contribution);
+  const hasTotal = reinvestir && benefitEconomy > 0.005;
   const columns = yearTableColumns(reinvestir, benefitEconomy > 0.005);
   const prefix = ipcaAdjust ? `R$ de hoje · IPCA ${num(ipcaPct, 0)}% · ` : '';
-  const reinvestNote =
-    reinvestir && benefitEconomy > 0.005
-      ? ' Restituição creditada no ano seguinte e reinvestida em CDB 100% CDI fora do PGBL.'
-      : '';
+  const totalNote = hasTotal
+    ? ' Total com restituição = PGBL líquido + restituição reinvestida em CDB 100% CDI. Vantagem vs. CDB = Total com restituição − CDB 100% CDI.'
+    : ' Vantagem vs. CDB = PGBL líquido − CDB 100% CDI.';
+  const reinvestNote = hasTotal
+    ? ' Restituição creditada no ano seguinte e reinvestida em CDB 100% CDI fora do PGBL.'
+    : '';
+
+  const renderTable = (tableColumns: readonly YearTableColumn[], caption: string) => (
+    <div className="yt-scroll">
+      <table>
+        <caption className="visually-hidden">{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ano</th>
+            {tableColumns.map((column) => (
+              <th key={column.key} scope="col" className={column.className}>
+                {column.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.year}>
+              <th scope="row">{row.label}</th>
+              {tableColumns.map((column) => {
+                if (column.key === 'tax') {
+                  return (
+                    <td key={column.key} className={column.className}>
+                      <span className="yt-tax">
+                        <span>{brl(row.pgblTax)}</span>{' '}
+                        <span className="yt-tax-rate">({num(row.pgblTaxRate * 100, 0)}%)</span>
+                      </span>
+                    </td>
+                  );
+                }
+                if (column.key === 'advantage') {
+                  const value = row.advantage;
+                  const tone = value < -0.005 ? ' neg' : value > 0.005 ? ' pos' : '';
+                  return (
+                    <td key={column.key} className={`${column.className}${tone}`}>
+                      {signedBrl(value)}
+                    </td>
+                  );
+                }
+                return (
+                  <td key={column.key} className={column.className}>
+                    {brl(row[column.key])}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+
+  const pgblColumns = columns.filter((column) => PGBL_KEYS.has(column.key));
+  const comparisonColumns = columns.filter((column) => !PGBL_KEYS.has(column.key));
 
   return (
     <section className="year-table" aria-label="Valores por ano">
       <div className="yt-head">
         <span className="yt-title">Valores por ano</span>
-        <span className="yt-summary-meta">Hoje até {PGBL_HORIZON_LABEL} · resultado líquido vs. aporte</span>
+        <span className="yt-summary-meta">Hoje até {PGBL_HORIZON_LABEL} · saldos após IR</span>
       </div>
       <div className="yt-body">
         <p className="yt-note">
-          {prefix}Saldo líquido após IR menos o aporte de {brl(contribution)} · R$ 0 = aporte recuperado.
+          {prefix}PGBL líquido = PGBL bruto − IR no resgate. IR no resgate = imposto que seria devido se o
+          PGBL fosse resgatado no ano, calculado sobre o saldo bruto. No CDB, o IR incide apenas sobre o
+          ganho.
+          {totalNote}
           {reinvestNote}
         </p>
-        <div className="yt-scroll">
-          <table>
-            <caption className="visually-hidden">Resultado líquido após IR frente ao aporte por ano</caption>
-            <thead>
-              <tr>
-                <th scope="col">Ano</th>
-                {columns.map((column) => (
-                  <th key={column.key} scope="col" className={column.className}>
-                    {column.label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.year}>
-                  <th scope="row">{row.label}</th>
-                  {columns.map((column) => {
-                    const value = row[column.key];
-                    const tone =
-                      value < -0.005 ? ' neg' : column.key === 'advantage' && value > 0.005 ? ' pos' : '';
-                    return (
-                      <td key={column.key} className={`${column.className}${tone}`}>
-                        {signedBrl(value)}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {compact ? (
+          <>
+            <p className="yt-subtitle">PGBL por ano</p>
+            {renderTable(pgblColumns, 'Saldos do PGBL após IR por ano')}
+            <p className="yt-subtitle">Comparação por ano</p>
+            {renderTable(comparisonColumns, 'Total e CDB após IR por ano')}
+          </>
+        ) : (
+          renderTable(columns, 'Saldos após IR e comparação com CDB por ano')
+        )}
       </div>
     </section>
   );

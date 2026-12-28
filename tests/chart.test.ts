@@ -139,7 +139,15 @@ describe('chart pointer helpers', () => {
 });
 
 describe('chart tooltip rows', () => {
-  const point = { year: 5, total: 20000, pgbl: -4000, cdb: 8000 };
+  const point = {
+    year: 5,
+    total: 20000,
+    pgbl: -4000,
+    pgblGross: 20000,
+    pgblTax: 3000,
+    pgblTaxRate: 0.25,
+    cdb: 8000,
+  };
 
   it('shows net result and net balance for each visible series', () => {
     const rows = tooltipRows(point, visibleSeries(true), 12000);

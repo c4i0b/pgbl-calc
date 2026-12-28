@@ -1,15 +1,18 @@
-import { REINVESTED_BENEFIT_LABEL, yearLabel, type ChartPoint } from './chart';
+import { yearLabel, type ChartPoint } from './chart';
 
 export interface YearTableRow {
   readonly year: number;
   readonly label: string;
-  readonly pgbl: number;
+  readonly pgblGross: number;
+  readonly pgblTax: number;
+  readonly pgblTaxRate: number;
+  readonly pgblNet: number;
   readonly total: number;
   readonly cdb: number;
   readonly advantage: number;
 }
 
-export type YearColumnKey = 'pgbl' | 'total' | 'cdb' | 'advantage';
+export type YearColumnKey = 'pgblGross' | 'tax' | 'pgblNet' | 'total' | 'cdb' | 'advantage';
 
 export interface YearTableColumn {
   readonly key: YearColumnKey;
@@ -17,24 +20,42 @@ export interface YearTableColumn {
   readonly className: string;
 }
 
-export function buildYearRows(points: readonly ChartPoint[]): YearTableRow[] {
+function wholeReais(value: number): number {
+  const safe = Number.isFinite(value) ? value : 0;
+  return Math.round(safe);
+}
+
+export function buildYearRows(points: readonly ChartPoint[], contribution: number): YearTableRow[] {
   const finalYear = points[points.length - 1]?.year;
-  return points.map((point) => ({
-    year: point.year,
-    label: yearLabel(point.year, finalYear),
-    pgbl: point.pgbl,
-    total: point.total,
-    cdb: point.cdb,
-    advantage: point.total - point.cdb,
-  }));
+  return points.map((point) => {
+    const pgblGross = wholeReais(point.pgblGross);
+    const pgblTax = wholeReais(point.pgblTax);
+    const total = wholeReais(point.total + contribution);
+    const cdb = wholeReais(point.cdb + contribution);
+    return {
+      year: point.year,
+      label: yearLabel(point.year, finalYear),
+      pgblGross,
+      pgblTax,
+      pgblTaxRate: point.pgblTaxRate,
+      pgblNet: pgblGross - pgblTax,
+      total,
+      cdb,
+      advantage: total - cdb,
+    };
+  });
 }
 
 export function yearTableColumns(reinvestir: boolean, hasBenefit: boolean): readonly YearTableColumn[] {
-  const columns: YearTableColumn[] = [{ key: 'pgbl', label: 'PGBL líquido', className: 'col-pgbl' }];
+  const columns: YearTableColumn[] = [
+    { key: 'pgblGross', label: 'PGBL bruto', className: 'col-gross' },
+    { key: 'tax', label: 'IR no resgate', className: 'col-tax' },
+    { key: 'pgblNet', label: 'PGBL líquido', className: 'col-pgbl' },
+  ];
   if (reinvestir && hasBenefit) {
     columns.push({
       key: 'total',
-      label: REINVESTED_BENEFIT_LABEL,
+      label: 'Total com restituição',
       className: 'col-total',
     });
   }

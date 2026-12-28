@@ -18,6 +18,9 @@ export interface ChartPoint {
   readonly year: number;
   readonly total: number;
   readonly pgbl: number;
+  readonly pgblGross: number;
+  readonly pgblTax: number;
+  readonly pgblTaxRate: number;
   readonly cdb: number;
 }
 

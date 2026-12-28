@@ -101,6 +101,14 @@ describe('regressive tax tables', () => {
     expect(result.net).toBeCloseTo(gross * 0.9, 6);
   });
 
+  it('taxes an immediate PGBL redemption on the full contribution', () => {
+    const result = investPgblSingle(10000, 10, 0, 0, pgblTaxRateAtYears(0));
+    expect(result.gross).toBeCloseTo(10000, 6);
+    expect(result.tax).toBeCloseTo(3500, 6);
+    expect(result.net).toBeCloseTo(6500, 6);
+    expect(result.taxRate).toBe(0.35);
+  });
+
   it('returns zeros for empty inputs', () => {
     expect(investPgblSingle(0, 10, 10, 0, 0.1)).toEqual({ gross: 0, tax: 0, net: 0, taxRate: 0 });
     expect(investFixedIncomeSingle(1000, 10, 0)).toEqual({ gross: 0, tax: 0, net: 0, ratePct: 0 });

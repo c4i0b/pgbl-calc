@@ -222,10 +222,20 @@ export function buildSeries(
       const initialAlternatives = Object.fromEntries(
         alternatives.map((alt) => [alt.id, benefit.contribution]),
       );
+      const immediate = investPgblSingle(
+        benefit.contribution,
+        rates.netYieldPct,
+        0,
+        rates.loadPct,
+        pgblTaxRateAtYears(0),
+      );
       points.push({
         year: 0,
-        pgbl: benefit.contribution,
-        total: benefit.contribution,
+        pgblGross: immediate.gross,
+        pgbl: immediate.net,
+        pgblTax: immediate.tax,
+        pgblTaxRate: immediate.taxRate,
+        total: immediate.net,
         alternatives: initialAlternatives,
       });
       continue;
@@ -252,7 +262,10 @@ export function buildSeries(
     );
     points.push({
       year,
+      pgblGross: pgbl.gross,
       pgbl: pgbl.net,
+      pgblTax: pgbl.tax,
+      pgblTaxRate: pgbl.taxRate,
       total: pgbl.net + side.net,
       alternatives: alternativeValues,
     });

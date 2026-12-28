@@ -59,6 +59,18 @@ describe('PGBL Calc chart interaction', () => {
     expect(within(tooltip).getByText('+R$ 1.176')).toHaveClass('pos');
   });
 
+  it('shows the immediate redemption tax at year zero', () => {
+    render(<App />);
+    const chart = screen.getByRole('img', { name: /Resultado líquido de IR frente ao aporte/ });
+    chart.getBoundingClientRect = () => chartRect();
+    fireEvent.pointerMove(chart, { clientX: chartXForYear(0), pointerType: 'mouse' });
+    const tooltip = document.querySelector('.chart-tooltip') as HTMLElement;
+    expect(within(tooltip).getByText('Hoje')).toBeInTheDocument();
+    expect(within(tooltip).getAllByText('−R$ 5.040')).toHaveLength(2);
+    expect(within(tooltip).getAllByText('Saldo líquido R$ 9.360')).toHaveLength(2);
+    expect(within(tooltip).getByText('Saldo líquido R$ 14.400')).toBeInTheDocument();
+  });
+
   it('supports keyboard navigation and live status for the chart', () => {
     render(<App />);
     const chart = screen.getByRole('img', { name: /Resultado líquido de IR frente ao aporte/ });
@@ -146,6 +158,28 @@ describe('PGBL Calc chart interaction', () => {
     expect(staticChart).not.toHaveAttribute('tabindex');
     fireEvent.pointerMove(staticChart, { clientX: chartXForYear(5), pointerType: 'mouse' });
     expect(document.querySelector('.chart-tooltip')).not.toBeInTheDocument();
+  });
+
+  it('splits the year table into readable tables on mobile', () => {
+    installMatchMedia({ '(max-width: 640px)': true });
+    render(<App />);
+    const table = document.querySelector('.year-table') as HTMLElement;
+    expect(within(table).getByText('PGBL por ano')).toBeInTheDocument();
+    expect(within(table).getByText('Comparação por ano')).toBeInTheDocument();
+    expect(within(table).getAllByRole('table')).toHaveLength(2);
+    const pgblTable = within(table).getAllByRole('table')[0];
+    expect(within(pgblTable).getAllByRole('columnheader')).toHaveLength(4);
+    expect(within(pgblTable).getByRole('columnheader', { name: 'PGBL bruto' })).toBeInTheDocument();
+    expect(within(pgblTable).getByRole('columnheader', { name: 'IR no resgate' })).toBeInTheDocument();
+    expect(within(pgblTable).getByRole('columnheader', { name: 'PGBL líquido' })).toBeInTheDocument();
+    const comparisonTable = within(table).getAllByRole('table')[1];
+    expect(within(comparisonTable).getAllByRole('columnheader')).toHaveLength(4);
+    expect(
+      within(comparisonTable).getByRole('columnheader', { name: 'Total com restituição' }),
+    ).toBeInTheDocument();
+    expect(
+      within(comparisonTable).getByRole('columnheader', { name: 'Vantagem vs. CDB' }),
+    ).toBeInTheDocument();
   });
 
   it('ignores touch pointer events while keeping desktop mouse hover', () => {
