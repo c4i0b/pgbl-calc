@@ -32,6 +32,11 @@
   --surface-link-hover: rgba(200, 245, 96, 0.12);
   --surface-row-hover: rgba(255, 255, 255, 0.045);
   --surface-row-selected: rgba(200, 245, 96, 0.08);
+
+  /* Year table surfaces: row header, PGBL group and comparison base. */
+  --table-year-bg: var(--color-panel);
+  --table-pgbl-bg: var(--color-card);
+  --table-group-border: var(--color-border);
   --color-radio: #8092a8;
   --color-radio-background: #1d2b3b;
 

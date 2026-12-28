@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and versions follow Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+
+- Year table uses three semantic column surfaces across desktop and mobile: darker year column, intermediate PGBL block and base comparison block with subtle group dividers.
+
 ## [0.5.0] - 2026-12-28
 
 ### Added

@@ -11,7 +11,7 @@ The year table mixed two bases: balances were shown as net result minus the cont
 - At year zero, tax the PGBL immediately at 35% on the contribution. CDB remains at the contribution because tax applies only to gains.
 - Keep the tax benefit credited one year after the contribution, so Total com restituição equals PGBL líquido at year zero.
 - Start the PGBL and total chart lines negative at Hoje because the net balance after immediate redemption tax is below the contribution. CDB starts at zero net result.
-- Keep the darker background across the PGBL block: PGBL bruto, IR no resgate and PGBL líquido.
+- Keep the darker background across the PGBL block: PGBL bruto, IR no resgate and PGBL líquido. Amended by [0015](0015-year-table-surface-pattern.md): the year column, PGBL block and comparison block now use three semantic surface levels.
 - Round displayed whole reais from gross and tax, deriving net and advantage from the rounded values so the displayed row arithmetic always closes.
 - On narrow screens split the table into "PGBL por ano" with bruto, IR and líquido and "Comparação por ano" with total, CDB and vantagem so each table stays legible without horizontal scroll.
 

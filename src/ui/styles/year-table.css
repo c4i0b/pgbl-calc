@@ -86,7 +86,8 @@
   z-index: 1;
   width: 64px;
   text-align: left;
-  background: var(--color-card);
+  background: var(--table-year-bg);
+  border-right: 1px solid var(--table-group-border);
 }
 .year-table tbody th {
   color: var(--color-text-soft);
@@ -115,7 +116,13 @@
 .year-table tbody td.col-gross,
 .year-table tbody td.col-tax,
 .year-table tbody td.col-pgbl {
-  background: var(--color-card);
+  background: var(--table-pgbl-bg);
+}
+@media (min-width: 641px) {
+  .year-table th.col-total,
+  .year-table td.col-total {
+    border-left: 1px solid var(--table-group-border);
+  }
 }
 @media (max-width: 640px) {
   .yt-summary-meta {

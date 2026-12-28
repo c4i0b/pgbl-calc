@@ -24,5 +24,6 @@ Trust labels: `live` is maintained truth, `reference` is stable background, `pro
 | docs/decisions/0012-remove-marginal-copy.md                  | historical |     80 | You question tax strip or marginal rate copy                |
 | docs/decisions/0013-year-table-redemption-tax.md             | historical |     80 | You question the year table tax column or chart zero note   |
 | docs/decisions/0014-absolute-year-table-and-immediate-tax.md | historical |     80 | You question absolute year table values or immediate tax    |
+| docs/decisions/0015-year-table-surface-pattern.md            | historical |     80 | You question year table column backgrounds or dividers      |
 
 Generated artifacts are exempt from budgets. There are none at this time.
