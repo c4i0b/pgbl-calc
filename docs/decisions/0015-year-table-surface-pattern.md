@@ -11,7 +11,7 @@ The year table filled the PGBL columns and the sticky year column with the same 
 - PGBL block (`PGBL bruto`, `IR no resgate`, `PGBL líquido`): intermediate surface, `--table-pgbl-bg` mapped to `--color-card`.
 - Comparison block (`Total com restituição`, `CDB 100% CDI`, `Vantagem vs. CDB`): table base with no extra fill.
 - Add a subtle vertical divider after the year column and before the comparison block on desktop, using `--table-group-border`.
-- Keep the same surface levels in the mobile split tables: PGBL table uses year and PGBL surfaces, comparison table uses year plus base.
+- Keep the same surface levels in the mobile split tables: PGBL table uses year and PGBL surfaces, comparison table uses year plus base. Amended by [0016](0016-year-table-result-line.md): the PGBL líquido, Total com restituição and CDB columns now carry a second result line inside the same cells.
 
 ## Rejected alternatives
 

@@ -32,8 +32,11 @@ describe('year table rows', () => {
       pgblTax: 5040,
       pgblTaxRate: 0.35,
       pgblNet: 9360,
+      pgblResult: -5040,
       total: 9360,
+      totalResult: -5040,
       cdb: 14400,
+      cdbResult: 0,
       advantage: -5040,
     });
     expect(rows[1]).toEqual({
@@ -43,8 +46,11 @@ describe('year table rows', () => {
       pgblTax: 5539,
       pgblTaxRate: 0.35,
       pgblNet: 10287,
+      pgblResult: -4113,
       total: 14247,
+      totalResult: -153,
       cdb: 15576,
+      cdbResult: 1176,
       advantage: -1329,
     });
     expect(rows[0].pgblGross - rows[0].pgblTax).toBe(rows[0].pgblNet);
@@ -74,8 +80,11 @@ describe('year table rows', () => {
       pgblTax: 6302,
       pgblTaxRate: 0.3,
       pgblNet: 14704,
+      pgblResult: 305,
       total: 19766,
+      totalResult: 5366,
       cdb: 20016,
+      cdbResult: 5616,
       advantage: -250,
     });
     expect(rows[0].pgblGross - rows[0].pgblTax).toBe(rows[0].pgblNet);

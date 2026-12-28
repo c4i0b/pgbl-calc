@@ -74,9 +74,24 @@ export function YearTable({
                     </td>
                   );
                 }
+                if (column.key === 'pgblNet' || column.key === 'total' || column.key === 'cdb') {
+                  const result =
+                    column.key === 'pgblNet'
+                      ? row.pgblResult
+                      : column.key === 'total'
+                        ? row.totalResult
+                        : row.cdbResult;
+                  const tone = result > 0.005 ? ' pos' : result < -0.005 ? ' neg' : '';
+                  return (
+                    <td key={column.key} className={column.className}>
+                      <span className="yt-balance">{brl(row[column.key])}</span>{' '}
+                      <span className={`yt-result${tone}`}>{signedBrl(result)}</span>
+                    </td>
+                  );
+                }
                 return (
                   <td key={column.key} className={column.className}>
-                    {brl(row[column.key])}
+                    {brl(row.pgblGross)}
                   </td>
                 );
               })}
@@ -94,11 +109,14 @@ export function YearTable({
     <section className="year-table" aria-label="Valores por ano">
       <div className="yt-head">
         <span className="yt-title">Valores por ano</span>
-        <span className="yt-summary-meta">Hoje até {PGBL_HORIZON_LABEL} · saldos após IR</span>
+        <span className="yt-summary-meta">
+          Hoje até {PGBL_HORIZON_LABEL} · saldos após IR e resultado vs. aporte
+        </span>
       </div>
       <div className="yt-body">
         <p className="yt-note">
-          {prefix}PGBL líquido = PGBL bruto − IR no resgate. IR no resgate = imposto que seria devido se o
+          {prefix}Valor principal = saldo após IR. Linha inferior = resultado líquido vs. aporte, como no
+          gráfico. PGBL líquido = PGBL bruto − IR no resgate. IR no resgate = imposto que seria devido se o
           PGBL fosse resgatado no ano, calculado sobre o saldo bruto. No CDB, o IR incide apenas sobre o
           ganho.
           {totalNote}

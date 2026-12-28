@@ -7,8 +7,11 @@ export interface YearTableRow {
   readonly pgblTax: number;
   readonly pgblTaxRate: number;
   readonly pgblNet: number;
+  readonly pgblResult: number;
   readonly total: number;
+  readonly totalResult: number;
   readonly cdb: number;
+  readonly cdbResult: number;
   readonly advantage: number;
 }
 
@@ -39,8 +42,11 @@ export function buildYearRows(points: readonly ChartPoint[], contribution: numbe
       pgblTax,
       pgblTaxRate: point.pgblTaxRate,
       pgblNet: pgblGross - pgblTax,
+      pgblResult: wholeReais(point.pgbl),
       total,
+      totalResult: wholeReais(point.total),
       cdb,
+      cdbResult: wholeReais(point.cdb),
       advantage: total - cdb,
     };
   });

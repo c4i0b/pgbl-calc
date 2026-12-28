@@ -220,25 +220,53 @@ describe('PGBL Calc app', () => {
       within(today)
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
-    ).toEqual(['R$ 14.400', 'R$ 5.040 (35%)', 'R$ 9.360', 'R$ 9.360', 'R$ 14.400', '−R$ 5.040']);
+    ).toEqual([
+      'R$ 14.400',
+      'R$ 5.040 (35%)',
+      'R$ 9.360 −R$ 5.040',
+      'R$ 9.360 −R$ 5.040',
+      'R$ 14.400 R$ 0',
+      '−R$ 5.040',
+    ]);
     const firstYear = within(table).getByRole('rowheader', { name: '1 ano' }).closest('tr') as HTMLElement;
     expect(
       within(firstYear)
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
-    ).toEqual(['R$ 15.826', 'R$ 5.539 (35%)', 'R$ 10.287', 'R$ 14.247', 'R$ 15.576', '−R$ 1.329']);
+    ).toEqual([
+      'R$ 15.826',
+      'R$ 5.539 (35%)',
+      'R$ 10.287 −R$ 4.113',
+      'R$ 14.247 −R$ 153',
+      'R$ 15.576 +R$ 1.176',
+      '−R$ 1.329',
+    ]);
     const yearFour = within(table).getByRole('rowheader', { name: '4 anos' }).closest('tr') as HTMLElement;
     expect(
       within(yearFour)
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
-    ).toEqual(['R$ 21.006', 'R$ 6.302 (30%)', 'R$ 14.704', 'R$ 19.766', 'R$ 20.016', '−R$ 250']);
+    ).toEqual([
+      'R$ 21.006',
+      'R$ 6.302 (30%)',
+      'R$ 14.704 +R$ 305',
+      'R$ 19.766 +R$ 5.366',
+      'R$ 20.016 +R$ 5.616',
+      '−R$ 250',
+    ]);
     const lastYear = within(table).getByRole('rowheader', { name: '10+ anos' }).closest('tr') as HTMLElement;
     expect(
       within(lastYear)
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
-    ).toEqual(['R$ 37.021', 'R$ 3.702 (10%)', 'R$ 33.319', 'R$ 41.787', 'R$ 33.628', '+R$ 8.159']);
+    ).toEqual([
+      'R$ 37.021',
+      'R$ 3.702 (10%)',
+      'R$ 33.319 +R$ 18.919',
+      'R$ 41.787 +R$ 27.387',
+      'R$ 33.628 +R$ 19.228',
+      '+R$ 8.159',
+    ]);
   });
 
   it('hides the reinvested column in the year table when reinvesting is off', async () => {
@@ -257,7 +285,7 @@ describe('PGBL Calc app', () => {
       within(firstYear)
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
-    ).toEqual(['R$ 15.826', 'R$ 5.539 (35%)', 'R$ 10.287', 'R$ 15.576', '−R$ 5.289']);
+    ).toEqual(['R$ 15.826', 'R$ 5.539 (35%)', 'R$ 10.287 −R$ 4.113', 'R$ 15.576 +R$ 1.176', '−R$ 5.289']);
   });
 
   it('shows the CDB baseline and the ANBIMA fee links in the expanded picker', async () => {

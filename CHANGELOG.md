@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and versions follow Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- Year table shows the chart net result versus contribution beneath the balance for PGBL líquido, Total com restituição and CDB 100% CDI.
+
 ## [0.5.1] - 2026-12-28
 
 ### Changed

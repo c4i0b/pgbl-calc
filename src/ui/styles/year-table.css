@@ -100,6 +100,25 @@
 }
 .year-table tbody td {
   color: var(--color-text);
+  vertical-align: middle;
+}
+.yt-balance {
+  display: block;
+  white-space: nowrap;
+}
+.yt-result {
+  display: block;
+  margin-top: 1px;
+  color: var(--color-text-muted);
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.yt-result.pos {
+  color: var(--color-positive);
+}
+.yt-result.neg {
+  color: var(--color-negative);
 }
 .year-table tbody td.neg {
   color: var(--color-negative);
@@ -142,6 +161,9 @@
   .year-table th,
   .year-table td {
     padding: 5px 3px;
+  }
+  .yt-result {
+    font-size: 7.5px;
   }
   .year-table thead th {
     font-size: 7.5px;
